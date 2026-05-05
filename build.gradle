@@ -1,0 +1,71 @@
+// ==========================================
+// PLUGINS CONFIGURATION
+// ==========================================
+plugins {
+	// Core Java development plugin
+	id 'java'
+	// Spring Boot plugin for dependency and task management
+	id 'org.springframework.boot' version '4.0.5'
+	// Spring dependency management plugin (handles versions automatically)
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+// ==========================================
+// PROJECT METADATA
+// ==========================================
+group = 'com.stocks'
+version = '0.0.1-SNAPSHOT'
+
+// ==========================================
+// JAVA TOOLCHAIN CONFIGURATION
+// ==========================================
+java {
+	toolchain {
+		// Specifies Java 21 as the target version for this project
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+// ==========================================
+// REPOSITORIES
+// ==========================================
+repositories {
+	// Fetches required libraries from the global Maven Central repository
+	mavenCentral()
+}
+
+// ==========================================
+// DEPENDENCIES (LIBRARIES)
+// ==========================================
+dependencies {
+	// Thymeleaf: Required library to render HTML files from the 'templates' folder
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+
+	// Web Starter: Core dependency for building RESTful APIs and Web applications
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	// Cache Starter: Provides caching support for performance optimization
+	implementation 'org.springframework.boot:spring-boot-starter-cache'
+
+	// Jsoup: Used for Web Scraping (e.g., fetching S&P 500 companies from Wikipedia)
+	implementation 'org.jsoup:jsoup:1.17.2'
+
+	// Lombok: Reduces boilerplate code by generating Getters, Setters, and Constructors
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	// DevTools: Enables fast application restarts and live reload during development
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	// Testing: Libraries required to run unit tests in Spring Boot
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// ==========================================
+// TASKS CONFIGURATION
+// ==========================================
+tasks.named('test') {
+	// Configures the test task to use the modern JUnit Platform
+	useJUnitPlatform()
+}

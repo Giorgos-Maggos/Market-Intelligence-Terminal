@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pro Quant Dashboard | Terminal Mode</title>
+    <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="header-main">
+        <h2>Market Intelligence Terminal</h2>
+        <div class="global-controls">
+            <span>Chart Style:</span>
+            <div class="button-group">
+                <button id="global-btn-candles" class="active" onclick="setGlobalChartType('candles')">Candlesticks</button>
+                <button id="global-btn-line" onclick="setGlobalChartType('line')">Line</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tabs-container">
+        <button class="tab-btn" onclick="openTab('tab-indices', this)">MAIN INDICES</button>
+        <button class="tab-btn active" onclick="openTab('tab-holdings', this)">WATCHLIST & TERMINAL</button>
+        <button class="tab-btn" onclick="openTab('tab-sectors', this)">SECTOR ROTATION</button>
+    </div>
+
+    <div id="tab-indices" class="tab-content">
+        <div class="grid-3">
+            <div class="card">
+                <div class="header">
+                    <div class="header-top">
+                        <div class="controls">SPY (S&P 500) <span id="perf-chart-1" class="perf-badge"></span></div>
+                        <div class="button-group" id="filters-chart-1">
+                            <button onclick="changeSingleChartTimeframe('chart-1', '1d', '1m', this)">1D</button>
+                            <button onclick="changeSingleChartTimeframe('chart-1', '5d', '15m', this)">1W</button>
+                            <button onclick="changeSingleChartTimeframe('chart-1', '1mo', '1d', this)">1M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-1', '6mo', '1d', this)">6M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-1', '1y', '1d', this)" class="active">1Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-1', '3y', '1d', this)">3Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-1', '5y', '1d', this)">5Y</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="chart-1" class="chart-container"></div>
+            </div>
+
+            <div class="card">
+                <div class="header">
+                    <div class="header-top">
+                        <div class="controls">QQQ (Nasdaq 100) <span id="perf-chart-2" class="perf-badge"></span></div>
+                        <div class="button-group" id="filters-chart-2">
+                            <button onclick="changeSingleChartTimeframe('chart-2', '1d', '1m', this)">1D</button>
+                            <button onclick="changeSingleChartTimeframe('chart-2', '5d', '15m', this)">1W</button>
+                            <button onclick="changeSingleChartTimeframe('chart-2', '1mo', '1d', this)">1M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-2', '6mo', '1d', this)">6M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-2', '1y', '1d', this)" class="active">1Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-2', '3y', '1d', this)">3Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-2', '5y', '1d', this)">5Y</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="chart-2" class="chart-container"></div>
+            </div>
+
+            <div class="card">
+                <div class="header">
+                    <div class="header-top">
+                        <div class="controls">DIA (Dow Jones) <span id="perf-chart-3" class="perf-badge"></span></div>
+                        <div class="button-group" id="filters-chart-3">
+                            <button onclick="changeSingleChartTimeframe('chart-3', '1d', '1m', this)">1D</button>
+                            <button onclick="changeSingleChartTimeframe('chart-3', '5d', '15m', this)">1W</button>
+                            <button onclick="changeSingleChartTimeframe('chart-3', '1mo', '1d', this)">1M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-3', '6mo', '1d', this)">6M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-3', '1y', '1d', this)" class="active">1Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-3', '3y', '1d', this)">3Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-3', '5y', '1d', this)">5Y</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="chart-3" class="chart-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-holdings" class="tab-content active">
+        <div class="watchlist-layout">
+            <div class="main-chart-area">
+                <div class="card" id="active-chart-card">
+                    <div class="header">
+                        <div class="header-top">
+                            <div class="controls">
+                                <span id="active-symbol-name" style="font-size: 20px; color: #2962ff;">Select a Stock</span>
+                                <span id="perf-active-chart-container" class="perf-badge"></span>
+                            </div>
+                            <div class="button-group" id="filters-active-chart">
+                                <button onclick="changeTimeframe('1d', '1m')">1D</button>
+                                <button onclick="changeTimeframe('5d', '15m')">1W</button>
+                                <button onclick="changeTimeframe('1mo', '1d')">1M</button>
+                                <button onclick="changeTimeframe('6mo', '1d')">6M</button>
+                                <button onclick="changeTimeframe('1y', '1d')" class="active">1Y</button>
+                                <button onclick="changeTimeframe('3y', '1d')">3Y</button>
+                                <button onclick="changeTimeframe('5y', '1d')">5Y</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="active-chart-container" class="chart-container" style="height: 500px;"></div>
+                </div>
+
+                <div class="card search-section">
+                    <h3>Add Stocks to Watchlist</h3>
+                    <div class="search-box-container">
+                        <input type="text" id="stock-search" placeholder="Search symbol or name (e.g. NVDA, Tesla)..." autocomplete="off">
+                        <div id="search-suggestions" class="suggestions-dropdown"></div>
+                        <button id="add-to-watchlist-btn" class="tab-btn active">Track Stock</button>
+                    </div>
+                    <div id="popular-tags" class="popular-tags"><span>Popular:</span></div>
+                </div>
+            </div>
+
+            <div class="sidebar-watchlist">
+                <div class="card">
+                    <h3 style="margin-top: 0; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px;">
+                        My Watchlist <span id="watchlist-count" style="color: #2962ff; font-size: 18px; margin-left: 5px;"></span>
+                    </h3>
+                    <p style="font-size: 12px; color: #888; margin-top: -5px;">Drag stocks to the board below to compare.</p>
+                    <div id="sidebar-list" class="sidebar-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="drop-zone-container">
+            <div class="header-top" style="margin-bottom: 15px;">
+                <h3 style="color: #444; margin: 0;">Comparison Board</h3>
+                <div class="button-group" id="filters-compare-board">
+                    <button onclick="changeCompareTimeframe('1d', '1m')">1D</button>
+                    <button onclick="changeCompareTimeframe('5d', '15m')">1W</button>
+                    <button onclick="changeCompareTimeframe('1mo', '1d')">1M</button>
+                    <button onclick="changeCompareTimeframe('6mo', '1d')">6M</button>
+                    <button onclick="changeCompareTimeframe('1y', '1d')" class="active">1Y</button>
+                    <button onclick="changeCompareTimeframe('3y', '1d')">3Y</button>
+                    <button onclick="changeCompareTimeframe('5y', '1d')">5Y</button>
+                </div>
+            </div>
+
+            <div id="compare-drop-zone" class="drop-zone">
+                <span class="drop-placeholder">Drop stocks here to compare charts</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-sectors" class="tab-content">
+        <div class="grid-2">
+            <div class="card">
+                <div class="header">
+                    <div class="header-top">
+                        <div class="controls">Sector:
+                            <select id="select-sector-4" onchange="handleSectorChange('4', '5', this.value)">
+                                <option value="XLK">Technology (XLK)</option>
+                                <option value="XLV">Health Care (XLV)</option>
+                                <option value="XLF">Financials (XLF)</option>
+                                <option value="XLY">Consumer Disc (XLY)</option>
+                                <option value="XLC">Communication (XLC)</option>
+                                <option value="XLI">Industrials (XLI)</option>
+                                <option value="XLP">Consumer Staples (XLP)</option>
+                                <option value="XLE">Energy (XLE)</option>
+                                <option value="XLU">Utilities (XLU)</option>
+                                <option value="XLRE">Real Estate (XLRE)</option>
+                                <option value="XLB">Materials (XLB)</option>
+                            </select>
+                            <span id="perf-chart-4" class="perf-badge"></span>
+                        </div>
+                        <div class="button-group" id="filters-chart-4">
+                            <button onclick="changeSingleChartTimeframe('chart-4', '1d', '1m', this)">1D</button>
+                            <button onclick="changeSingleChartTimeframe('chart-4', '5d', '15m', this)">1W</button>
+                            <button onclick="changeSingleChartTimeframe('chart-4', '1mo', '1d', this)">1M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-4', '6mo', '1d', this)">6M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-4', '1y', '1d', this)" class="active">1Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-4', '3y', '1d', this)">3Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-4', '5y', '1d', this)">5Y</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="chart-4" class="chart-container"></div>
+            </div>
+
+            <div class="card">
+                <div class="header">
+                    <div class="header-top">
+                        <div class="controls">Top Holding:
+                            <select id="select-stock-5" onchange="changeStock('chart-5', this.value)"></select>
+                            <span id="perf-chart-5" class="perf-badge"></span>
+                        </div>
+                        <div class="button-group" id="filters-chart-5">
+                            <button onclick="changeSingleChartTimeframe('chart-5', '1d', '1m', this)">1D</button>
+                            <button onclick="changeSingleChartTimeframe('chart-5', '5d', '15m', this)">1W</button>
+                            <button onclick="changeSingleChartTimeframe('chart-5', '1mo', '1d', this)">1M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-5', '6mo', '1d', this)">6M</button>
+                            <button onclick="changeSingleChartTimeframe('chart-5', '1y', '1d', this)" class="active">1Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-5', '3y', '1d', this)">3Y</button>
+                            <button onclick="changeSingleChartTimeframe('chart-5', '5y', '1d', this)">5Y</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="chart-5" class="chart-container"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
